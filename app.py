@@ -23,8 +23,7 @@ from smartpace_features import build_features
 st.set_page_config(page_title="SmartPace", page_icon="🏃", layout="wide")
 
 # ----------------------------------------------------------------------------- constants
-MODEL_PATH = Path(__file__).parent / "models" / "smartpace_models.pkl"
-
+MODEL_PATH = next((p for p in (Path(__file__).parent / "smartpace_models.pkl", Path(__file__).parent / "models" / "smartpace_models.pkl") if p.exists()), Path(__file__).parent / "smartpace_models.pkl")
 NAVY, RED, GOLD, GREY = "#16324F", "#B83227", "#B8860B", "#6B7785"
 GREEN, AMBER = "#2E7D4F", "#B7791F"
 GREEN_BG, AMBER_BG, RED_BG = "#EAF4EE", "#FBF2E1", "#FBEAE8"
